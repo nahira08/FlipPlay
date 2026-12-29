@@ -1,5 +1,5 @@
 
-# FlipPlay — Media Catalog & Creator Studio
+# FlipPlay - Media Catalog & Creator Studio
 
 FlipPlay merupakan aplikasi katalog film, anime, dan series berbasis web yang mengintegrasikan frontend Vanilla JavaScript dengan REST API Laravel.
 
