@@ -10,35 +10,50 @@ use App\Http\Resources\MediaResource;
 
 class MediaController extends Controller
 {
-    // Menampilkan seluruh media dan pencarian judul
+    // =====================================
+    // MENAMPILKAN SELURUH MEDIA
+    // =====================================
+
     public function index(Request $request)
     {
-        $query = Media::with('users');
+        $query = Media::query();
 
+        // PENCARIAN BERDASARKAN JUDUL
         if ($request->filled('search')) {
+
             $query->where(
                 'title',
                 'like',
                 '%' . $request->search . '%'
             );
+
         }
 
+        // PAGINATION
         $media = $query->paginate(10);
 
         return MediaResource::collection($media);
     }
 
-    // Menambahkan media baru
+
+    // =====================================
+    // MENAMBAHKAN MEDIA BARU
+    // =====================================
+
     public function store(StoreMediaRequest $request)
     {
         $data = $request->validated();
 
+        // UPLOAD THUMBNAIL
         if ($request->hasFile('thumbnail_path')) {
+
             $data['thumbnail_path'] = $request
                 ->file('thumbnail_path')
                 ->store('thumbnails', 'public');
+
         }
 
+        // SIMPAN MEDIA
         $media = Media::create($data);
 
         return (new MediaResource($media->refresh()))
@@ -46,53 +61,82 @@ class MediaController extends Controller
             ->setStatusCode(201);
     }
 
-    // Menampilkan detail satu media
+
+    // =====================================
+    // MENAMPILKAN DETAIL MEDIA
+    // =====================================
+
     public function show(Media $media)
     {
-        return new MediaResource(
-            $media->load('users')
-        );
+        return new MediaResource($media);
     }
 
-    // Memperbarui data media
+
+    // =====================================
+    // MEMPERBARUI MEDIA
+    // =====================================
+
     public function update(
         StoreMediaRequest $request,
         Media $media
     ) {
+
         $data = $request->validated();
 
-        unset($data['thumbnail_path']);
-
+        // SIMPAN PATH THUMBNAIL LAMA
         $oldPath = $media->thumbnail_path;
 
+        // UPLOAD THUMBNAIL BARU JIKA ADA
         if ($request->hasFile('thumbnail_path')) {
+
             $data['thumbnail_path'] = $request
                 ->file('thumbnail_path')
                 ->store('thumbnails', 'public');
+
+        } else {
+
+            unset($data['thumbnail_path']);
+
         }
 
+        // UPDATE DATA MEDIA
         $media->update($data);
 
-        if (isset($data['thumbnail_path']) && $oldPath) {
+        // HAPUS THUMBNAIL LAMA
+        if (
+            isset($data['thumbnail_path']) &&
+            $oldPath
+        ) {
+
             Storage::disk('public')->delete($oldPath);
+
         }
 
         return new MediaResource($media->refresh());
     }
 
-    // Menghapus media
+
+    // =====================================
+    // MENGHAPUS MEDIA
+    // =====================================
+
     public function destroy(Media $media)
     {
         $thumbnailPath = $media->thumbnail_path;
 
         $media->delete();
 
+        // HAPUS FILE THUMBNAIL
         if ($thumbnailPath) {
+
             Storage::disk('public')->delete($thumbnailPath);
+
         }
 
         return response()->json([
+
             'message' => 'Media berhasil dihapus',
+
         ]);
     }
 }

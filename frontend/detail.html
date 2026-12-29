@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay | Detail Media</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .detail-page {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+        .detail-card {
+            display: grid;
+            grid-template-columns: minmax(220px, 320px) 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .detail-poster {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #ddd;
+        }
+        .detail-info h1 { margin-top: 0; }
+        .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+        .detail-message { margin-top: 16px; }
+        .back-link { display: inline-block; margin-bottom: 24px; }
+        @media (max-width: 650px) {
+            .detail-card { grid-template-columns: 1fr; }
+            .detail-poster { max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="index.html" class="logo">Flip<span>Play</span></a>
+            <nav class="navigation">
+                <a href="index.html" class="nav-item">⌂ Home</a>
+                <a href="index.html#catalog" class="nav-item">✦ Explore</a>
+                <a href="collection.html" class="nav-item">♡ My Collection</a>
+                <a href="creator.html" class="nav-item" id="creator-menu" hidden>▣ Creator Studio</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="profile-section">
+                    <span id="user-name" hidden></span>
+                    <a href="login.html" id="login-link" class="primary-btn">Login</a>
+                    <button id="logout-btn" hidden>Logout</button>
+                </div>
+            </header>
+
+            <section class="detail-page">
+                <a href="index.html" class="back-link">← Kembali ke Home</a>
+
+                <p id="loading">Memuat detail media...</p>
+                <p id="detail-error" role="alert"></p>
+
+                <div id="detail-content" hidden>
+                    <div class="detail-card">
+                        <img id="media-thumbnail" class="detail-poster" alt="Poster media">
+
+                        <div class="detail-info">
+                            <h1 id="media-title"></h1>
+                            <p id="media-genre"></p>
+                            <p id="media-year"></p>
+                            <p id="media-type"></p>
+
+                            <div class="detail-actions">
+                                <button id="collection-btn" class="primary-btn">
+                                    ♡ Tambahkan ke Koleksi
+                                </button>
+                            </div>
+
+                            <p id="detail-message" class="detail-message" role="status"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>

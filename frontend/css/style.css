@@ -126,7 +126,6 @@ select {
     grid-template-columns:
         minmax(0, 2.2fr)
         minmax(240px, 1fr);
-
     align-content: start;
     gap: 24px;
     padding: 24px;
@@ -184,14 +183,11 @@ button,
     display: inline-flex;
     justify-content: center;
     align-items: center;
-
     background: var(--primary);
     color: #140A12;
-
     padding: 13px 22px;
     border: none;
     border-radius: 10px;
-
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -216,11 +212,9 @@ button:disabled {
     min-height: 370px;
     border-radius: 22px;
     padding: 34px;
-
     display: flex;
     align-items: center;
     overflow: hidden;
-
     background-image:
         radial-gradient(
             ellipse at right,
@@ -232,7 +226,6 @@ button:disabled {
             #101927,
             #241328
         );
-
     background-size: cover;
     background-position: center;
 }
@@ -277,7 +270,6 @@ button:disabled {
             transparent 75%
         ),
         var(--sidebar);
-
     border: 1px solid var(--border);
     padding: 20px;
     border-radius: 20px;
@@ -298,13 +290,10 @@ button:disabled {
 .category-btn {
     min-height: 85px;
     border-radius: 12px;
-
     background: var(--surface);
     background-size: cover;
     background-position: center;
-
     color: white;
-
     border: 1px solid var(--border);
     padding: 10px;
     overflow-wrap: anywhere;
@@ -332,25 +321,31 @@ button:disabled {
     margin-bottom: 22px;
 }
 
+/* GRID MEDIA */
+
 .media-grid {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fill, minmax(180px, 1fr));
-
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(180px, 1fr)
+    );
     gap: 20px;
+    align-items: start;
 }
+
+/* MEDIA CARD */
 
 .media-card {
     display: flex;
     flex-direction: column;
-
+    align-items: stretch;
     background: var(--sidebar);
     border: 1px solid var(--border);
     border-radius: 16px;
-
     overflow: hidden;
     padding: 12px;
     transition: 0.2s;
+    min-width: 0;
 }
 
 .media-card:hover {
@@ -358,55 +353,100 @@ button:disabled {
     transform: translateY(-4px);
 }
 
+/* MEDIA IMAGE */
+
+.media-card img,
 .media-thumbnail,
 .media-placeholder {
+    display: block;
     width: 100%;
     aspect-ratio: 2 / 3;
-
     border-radius: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     object-fit: cover;
 }
 
 .media-placeholder {
     display: grid;
     place-items: center;
-
     background: linear-gradient(
         145deg,
         #202D3D,
         #351C36
     );
-
-    font-size: 45px;
+    font-size: 30px;
 }
+
+/* MEDIA TITLE */
 
 .media-card h3 {
     font-size: 18px;
     line-height: 1.4;
-    min-height: 2.8em;
+    min-height: 0;
+    margin-top: 0;
     margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
 
+/* MEDIA INFORMATION */
+
 .media-card p {
     color: var(--muted);
     font-size: 13px;
-    margin-bottom: 12px;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 10px;
     overflow-wrap: anywhere;
 }
+
+/* MEDIA TYPE */
 
 .media-type {
     display: inline-block;
     align-self: flex-start;
-    margin-top: auto;
-
+    margin-top: 0;
+    margin-bottom: 4px;
     background: var(--primary-soft);
     color: #FF91D0;
-
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 12px;
+}
+
+/* ===============================
+   MY COLLECTION
+================================ */
+
+#collection-grid {
+    align-items: start;
+}
+
+#collection-grid .media-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Collection buttons */
+
+#collection-grid .media-card button {
+    display: inline-flex;
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: 11px 18px;
+    margin-top: 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Space between buttons */
+
+#collection-grid .media-card button + button {
+    margin-top: 10px;
 }
 
 /* ===============================
@@ -418,7 +458,6 @@ button:disabled {
     display: grid;
     place-items: center;
     padding: 24px;
-
     background:
         radial-gradient(
             ellipse at top right,
@@ -432,7 +471,6 @@ button:disabled {
     width: 100%;
     max-width: 450px;
     padding: 36px;
-
     background: var(--sidebar);
     border-radius: 24px;
     border: 1px solid var(--border);
@@ -487,10 +525,8 @@ label {
 form input,
 form select {
     width: 100%;
-
     background: var(--surface);
     color: var(--text);
-
     border: 1px solid var(--border);
     padding: 14px;
     border-radius: 10px;
@@ -523,7 +559,6 @@ form button {
             transparent 70%
         ),
         var(--sidebar);
-
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 35px;
@@ -541,7 +576,6 @@ form button {
 .studio-panel {
     background: var(--sidebar);
     border: 1px solid var(--border);
-
     padding: 24px;
     border-radius: 18px;
     scroll-margin-top: 20px;
@@ -576,11 +610,9 @@ input[type="file"] {
 input[type="file"]::file-selector-button {
     background: var(--primary-soft);
     color: #FF91D0;
-
     font: inherit;
     border: none;
     border-radius: 8px;
-
     padding: 8px 14px;
     margin-right: 12px;
     cursor: pointer;
@@ -594,10 +626,8 @@ input[type="file"]::file-selector-button {
 .thumbnail-preview {
     width: 180px;
     aspect-ratio: 2 / 3;
-
     object-fit: contain;
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 12px;
     margin: 10px 0;
@@ -625,7 +655,6 @@ input[type="file"]::file-selector-button {
 
 .edit-btn {
     width: 100%;
-
     background: #E84FAF20;
     color: var(--primary);
     border: 1px solid #E84FAF50;
@@ -642,7 +671,6 @@ input[type="file"]::file-selector-button {
 
 .delete-btn {
     width: 100%;
-
     background: #FB718522;
     color: var(--danger);
 }
@@ -802,7 +830,6 @@ select.invalid {
     .media-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
-
         gap: 12px;
     }
 
@@ -834,5 +861,9 @@ select.invalid {
     .card-actions button {
         padding: 10px;
         font-size: 13px;
+    }
+
+    #collection-grid .media-card button {
+        width: 100%;
     }
 }

@@ -10,20 +10,23 @@ class MediaResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+
             'id' => $this->id,
+
             'title' => $this->title,
+
             'genre' => $this->genre,
+
             'year' => $this->year,
+
             'type' => $this->type,
 
             'thumbnail_path' => $this->thumbnail_path,
+
             'thumbnail_url' => $this->thumbnail_path
                 ? asset('storage/' . $this->thumbnail_path)
                 : null,
 
-            'users' => UserResource::collection(
-                $this->whenLoaded('users')
-            ),
         ];
     }
 }

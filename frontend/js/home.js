@@ -1,36 +1,47 @@
 
+// =====================================
+// GLOBAL VARIABLES
+// =====================================
+
 let allMedia = [];
 let selectedGenre = "All";
 
-// ========================================
-// 1. NAVIGATION
-// ========================================
+
+// =====================================
+// NAVIGATION
+// =====================================
 
 function updateNavigation() {
 
-    const loggedIn = isLoggedIn();
     const user = getUser();
 
-    document.getElementById("login-link").hidden = loggedIn;
-
-    document.getElementById("logout-btn").hidden = !loggedIn;
-
-    document.getElementById("creator-menu").hidden =
-        !loggedIn || getRole() !== "creator";
-
+    const loginLink = document.getElementById("login-link");
+    const logoutButton = document.getElementById("logout-btn");
     const userName = document.getElementById("user-name");
+    const creatorMenu = document.getElementById("creator-menu");
 
-    userName.hidden = !loggedIn;
-    userName.textContent = user ? user.name : "";
+    if (isLoggedIn()) {
+
+        loginLink.hidden = true;
+        logoutButton.hidden = false;
+
+        userName.hidden = false;
+        userName.textContent = user?.name || "Pengguna";
+
+        if (getRole() === "creator") {
+            creatorMenu.hidden = false;
+        }
+
+    }
+
+    logoutButton.addEventListener("click", logout);
+
 }
 
-document.getElementById("logout-btn")
-    .addEventListener("click", logout);
 
-
-// ========================================
-// 2. GET MEDIA
-// ========================================
+// =====================================
+// LOAD MEDIA FROM API
+// =====================================
 
 async function loadMedia() {
 
@@ -40,19 +51,20 @@ async function loadMedia() {
     loading.hidden = false;
     errorElement.textContent = "";
 
-    try {
+    allMedia = [];
 
-        allMedia = [];
+    try {
 
         let page = 1;
         let lastPage = 1;
 
-        // Mengambil semua halaman data dari API
         do {
 
             const { data } = await apiFetch(`/media?page=${page}`);
 
-            allMedia.push(...data.data);
+            const mediaData = data.data || [];
+
+            allMedia.push(...mediaData);
 
             lastPage = data.meta?.last_page || 1;
 
@@ -62,80 +74,96 @@ async function loadMedia() {
 
         renderHero();
         renderCategories();
-        filterMedia();
+        renderMedia(allMedia);
 
     } catch (error) {
 
-        errorElement.textContent =
-            "Gagal memuat media: " + error.message;
+        errorElement.textContent = error.message;
 
     } finally {
 
         loading.hidden = true;
 
     }
+
 }
 
 
-// ========================================
-// 3. HERO BANNER
-// ========================================
+// =====================================
+// RENDER HERO
+// =====================================
 
 function renderHero() {
 
-    if (allMedia.length === 0) return;
-
-    // Prioritaskan media yang memiliki thumbnail
-    const featured = allMedia.find(
-        media => media.thumbnail_url
-    ) || allMedia[0];
-
+    const heroTitle = document.getElementById("hero-title");
+    const heroDescription = document.getElementById("hero-description");
     const heroBanner = document.getElementById("hero-banner");
 
-    document.getElementById("hero-title").textContent =
-        featured.title;
+    if (allMedia.length === 0) {
 
-    document.getElementById("hero-description").textContent =
-        `${featured.genre} • ${featured.year} • ${featured.type}`;
+        heroTitle.textContent = "Explore FlipPlay";
+        heroDescription.textContent =
+            "Discover movies, anime, and more.";
+
+        return;
+
+    }
+
+    const featured = allMedia[0];
+
+    heroTitle.textContent = featured.title;
+
+    heroDescription.textContent =
+        `${featured.genre || "Media"} • ${featured.year || "-"}`;
 
     if (featured.thumbnail_url) {
 
-        heroBanner.style.backgroundImage = `
-            linear-gradient(
-                90deg,
-                rgba(7, 12, 20, 0.98) 0%,
-                rgba(7, 12, 20, 0.70) 40%,
-                rgba(7, 12, 20, 0.10) 100%
-            ),
-            url("${featured.thumbnail_url}")
-        `;
+        heroBanner.style.backgroundImage =
+            `linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)), url("${featured.thumbnail_url}")`;
 
         heroBanner.style.backgroundSize = "cover";
         heroBanner.style.backgroundPosition = "center";
 
-    } else {
-
-        heroBanner.style.backgroundImage = "";
-
     }
+
 }
 
 
-// ========================================
-// 4. CATEGORY FILTER
-// ========================================
+// =====================================
+// RENDER CATEGORIES
+// =====================================
 
 function renderCategories() {
 
-    const container = document.getElementById("categories");
+    const categoriesElement =
+        document.getElementById("categories");
 
-    container.replaceChildren();
+    categoriesElement.innerHTML = "";
 
-    // Mengambil genre unik dari database
     const genres = [
-        "All",
-        ...new Set(allMedia.map(media => media.genre))
+        ...new Set(
+            allMedia
+                .map(media => media.genre)
+                .filter(Boolean)
+        )
     ];
+
+    const allButton = document.createElement("button");
+
+    allButton.textContent = "All";
+    allButton.className = "category-btn active";
+
+    allButton.addEventListener("click", () => {
+
+        selectedGenre = "All";
+
+        updateCategoryActive();
+
+        renderMedia(allMedia);
+
+    });
+
+    categoriesElement.appendChild(allButton);
 
     genres.forEach(genre => {
 
@@ -144,186 +172,194 @@ function renderCategories() {
         button.textContent = genre;
         button.className = "category-btn";
 
-        // Menambahkan thumbnail pada kategori
-        const categoryMedia = allMedia.find(media =>
-
-            media.genre === genre && media.thumbnail_url
-
-        );
-
-        if (categoryMedia) {
-
-            button.style.backgroundImage = `
-                linear-gradient(
-                    rgba(9, 19, 29, 0.45),
-                    rgba(9, 19, 29, 0.65)
-                ),
-                url("${categoryMedia.thumbnail_url}")
-            `;
-
-        }
-
-        // Kategori aktif
-        if (genre === selectedGenre) {
-
-            button.classList.add("active");
-
-        }
-
-        button.setAttribute(
-            "aria-pressed",
-            String(genre === selectedGenre)
-        );
-
-        // Event ketika kategori diklik
         button.addEventListener("click", () => {
 
             selectedGenre = genre;
 
-            renderCategories();
-            filterMedia();
+            updateCategoryActive();
+
+            const filtered = allMedia.filter(
+                media => media.genre === genre
+            );
+
+            renderMedia(filtered);
 
         });
 
-        container.appendChild(button);
+        categoriesElement.appendChild(button);
 
     });
+
 }
 
 
-// ========================================
-// 5. PLACEHOLDER THUMBNAIL
-// ========================================
+// =====================================
+// UPDATE CATEGORY ACTIVE
+// =====================================
 
-function createPlaceholder() {
+function updateCategoryActive() {
 
-    const placeholder = document.createElement("div");
+    const buttons = document.querySelectorAll(".category-btn");
 
-    placeholder.className = "media-placeholder";
-    placeholder.textContent = "🎬";
+    buttons.forEach(button => {
 
-    return placeholder;
+        button.classList.toggle(
+            "active",
+            button.textContent === selectedGenre
+        );
+
+    });
+
 }
 
 
-// ========================================
-// 6. RENDER MEDIA CARD
-// ========================================
+// =====================================
+// RENDER MEDIA
+// =====================================
 
 function renderMedia(mediaList) {
 
-    const grid = document.getElementById("media-grid");
+    const mediaGrid =
+        document.getElementById("media-grid");
 
-    grid.replaceChildren();
+    mediaGrid.innerHTML = "";
 
     if (mediaList.length === 0) {
 
-        const message = document.createElement("p");
-
-        message.textContent = "Media tidak ditemukan.";
-
-        grid.appendChild(message);
+        mediaGrid.innerHTML =
+            "<p>Media tidak ditemukan.</p>";
 
         return;
+
     }
 
     mediaList.forEach(media => {
 
-        // Membuat card
         const card = document.createElement("article");
 
         card.className = "media-card";
 
-        // Thumbnail media
+        // THUMBNAIL
         if (media.thumbnail_url) {
 
             const image = document.createElement("img");
 
             image.src = media.thumbnail_url;
-            image.alt = media.title;
-            image.className = "media-thumbnail";
+            image.alt = media.title || "Media thumbnail";
+
             image.loading = "lazy";
-
-            // Jika gambar gagal dimuat
-            image.addEventListener("error", () => {
-
-                image.replaceWith(createPlaceholder());
-
-            }, { once: true });
 
             card.appendChild(image);
 
         } else {
 
-            card.appendChild(createPlaceholder());
+            const placeholder = document.createElement("div");
+
+            placeholder.className = "media-placeholder";
+            placeholder.textContent = "No Image";
+
+            card.appendChild(placeholder);
 
         }
 
-        // Judul
+        // TITLE
         const title = document.createElement("h3");
 
-        title.textContent = media.title;
+        title.textContent = media.title || "Untitled";
 
-        // Genre dan tahun
+        // INFO
         const info = document.createElement("p");
 
-        info.textContent = `${media.genre} • ${media.year}`;
+        info.textContent =
+            `${media.genre || "-"} • ${media.year || "-"}`;
 
-        // Jenis media
+        // TYPE
         const type = document.createElement("span");
 
-        type.className = "media-type";
-        type.textContent = media.type;
+        type.textContent = media.type || "Media";
 
-        card.append(title, info, type);
+        // APPEND ELEMENTS
+        card.append(
+            title,
+            info,
+            type
+        );
 
-        grid.appendChild(card);
+        // =================================
+        // OPEN DETAIL PAGE
+        // =================================
+
+        card.style.cursor = "pointer";
+
+        card.setAttribute("role", "link");
+        card.setAttribute("tabindex", "0");
+
+        card.addEventListener("click", () => {
+
+            window.location.href =
+                `detail.html?id=${encodeURIComponent(media.id)}`;
+
+        });
+
+        card.addEventListener("keydown", event => {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                window.location.href =
+                    `detail.html?id=${encodeURIComponent(media.id)}`;
+
+            }
+
+        });
+
+        mediaGrid.appendChild(card);
 
     });
+
 }
 
 
-// ========================================
-// 7. SEARCH AND FILTER
-// ========================================
+// =====================================
+// SEARCH MEDIA
+// =====================================
 
-function filterMedia() {
+const searchInput =
+    document.getElementById("search-input");
 
-    const search = document
-        .getElementById("search-input")
-        .value
+searchInput.addEventListener("input", event => {
+
+    const keyword = event.target.value
         .toLowerCase()
         .trim();
 
-    const filtered = allMedia.filter(media => {
+    let filtered = allMedia.filter(media =>
+        (media.title || "")
+            .toLowerCase()
+            .includes(keyword)
+    );
 
-        const matchSearch =
-            media.title.toLowerCase().includes(search);
+    if (selectedGenre !== "All") {
 
-        const matchGenre =
-            selectedGenre === "All" ||
-            media.genre === selectedGenre;
+        filtered = filtered.filter(
+            media => media.genre === selectedGenre
+        );
 
-        return matchSearch && matchGenre;
-
-    });
+    }
 
     renderMedia(filtered);
-}
 
-document.getElementById("search-input")
-    .addEventListener("input", filterMedia);
+});
 
 
-// ========================================
-// 8. INITIALIZATION
-// ========================================
+// =====================================
+// INITIALIZATION
+// =====================================
 
-function init() {
+updateNavigation();
 
-    updateNavigation();
-    loadMedia();
-
-}
-
-init();
+loadMedia();

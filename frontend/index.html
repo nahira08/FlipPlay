@@ -9,98 +9,141 @@
 </head>
 <body>
 
-    <div class="app-layout">
+<div class="app-layout">
 
-        <aside class="sidebar">
-            <a href="index.html" class="logo">
-                Flip<span>Play</span>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            Flip<span>Play</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-item active">
+                ⌂ Home
             </a>
 
-            <nav class="navigation">
-                <a href="index.html" class="nav-item active">
-                    ⌂ Home
+            <a href="#catalog" class="nav-item">
+                ✦ Explore
+            </a>
+
+            <a href="collection.html" class="nav-item">
+                ♡ My Collection
+            </a>
+
+            <a href="creator.html"
+               class="nav-item"
+               id="creator-menu"
+               hidden>
+                ▣ Creator Studio
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search movies, anime..."
+                aria-label="Search media"
+            >
+
+            <div class="profile-section">
+
+                <span id="user-name" hidden></span>
+
+                <a
+                    href="login.html"
+                    id="login-link"
+                    class="primary-btn"
+                >
+                    Login
                 </a>
 
-                <a href="#catalog" class="nav-item">
-                    ✦ Explore
+                <button
+                    id="logout-btn"
+                    hidden
+                >
+                    Logout
+                </button>
+
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero-banner" id="hero-banner">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    Featured Media
+                </span>
+
+                <h1 id="hero-title">
+                    Explore FlipPlay
+                </h1>
+
+                <p id="hero-description">
+                    Discover movies, anime, and more.
+                </p>
+
+                <a href="#catalog" class="primary-btn">
+                    Explore Catalog
                 </a>
 
-                <a href="creator.html" class="nav-item"
-                    id="creator-menu" hidden>
-                    ▣ Creator Studio
-                </a>
-            </nav>
-        </aside>
+            </div>
 
-        <main class="main-content">
+        </section>
 
-            <header class="topbar">
+        <!-- CATEGORIES -->
+        <section class="categories-section">
 
-                <input type="search" id="search-input"
-                    placeholder="Search movies, anime..."
-                    aria-label="Search media">
+            <h2>Categories</h2>
 
-                <div class="profile-section">
+            <div
+                id="categories"
+                class="categories"
+            ></div>
 
-                    <span id="user-name" hidden></span>
+        </section>
 
-                    <a href="login.html" id="login-link"
-                        class="primary-btn">Login</a>
+        <!-- CATALOG -->
+        <section
+            id="catalog"
+            class="catalog-section"
+        >
 
-                    <button id="logout-btn" hidden>
-                        Logout
-                    </button>
+            <h2>Explore Movies & Anime</h2>
 
-                </div>
+            <p id="loading" hidden>
+                Memuat koleksi media...
+            </p>
 
-            </header>
+            <p
+                id="fetch-error"
+                role="alert"
+            ></p>
 
-            <section class="hero-banner" id="hero-banner">
-                <div class="hero-content">
+            <div
+                id="media-grid"
+                class="media-grid"
+            ></div>
 
-                    <span class="hero-tag">Featured Media</span>
+        </section>
 
-                    <h1 id="hero-title">Explore FlipPlay</h1>
+    </main>
 
-                    <p id="hero-description">
-                        Discover movies, anime, and more.
-                    </p>
+</div>
 
-                    <a href="#catalog" class="primary-btn">
-                        Explore Catalog
-                    </a>
-
-                </div>
-            </section>
-
-            <section class="categories-section">
-
-                <h2>Categories</h2>
-
-                <div id="categories" class="categories"></div>
-
-            </section>
-
-            <section id="catalog" class="catalog-section">
-
-                <h2>Explore Movies & Anime</h2>
-
-                <p id="loading" hidden>Memuat koleksi media...</p>
-
-                <p id="fetch-error" role="alert"></p>
-
-                <div id="media-grid" class="media-grid"></div>
-
-            </section>
-
-        </main>
-
-    </div>
-
-    <script src="js/config.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/home.js"></script>
+<!-- JAVASCRIPT -->
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/home.js"></script>
 
 </body>
 </html>
