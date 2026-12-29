@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                Flip<span>Play</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="index.html" class="nav-item active">
+                    ⌂ Home
+                </a>
+
+                <a href="#catalog" class="nav-item">
+                    ✦ Explore
+                </a>
+
+                <a href="creator.html" class="nav-item"
+                    id="creator-menu" hidden>
+                    ▣ Creator Studio
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <input type="search" id="search-input"
+                    placeholder="Search movies, anime..."
+                    aria-label="Search media">
+
+                <div class="profile-section">
+
+                    <span id="user-name" hidden></span>
+
+                    <a href="login.html" id="login-link"
+                        class="primary-btn">Login</a>
+
+                    <button id="logout-btn" hidden>
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <section class="hero-banner" id="hero-banner">
+                <div class="hero-content">
+
+                    <span class="hero-tag">Featured Media</span>
+
+                    <h1 id="hero-title">Explore FlipPlay</h1>
+
+                    <p id="hero-description">
+                        Discover movies, anime, and more.
+                    </p>
+
+                    <a href="#catalog" class="primary-btn">
+                        Explore Catalog
+                    </a>
+
+                </div>
+            </section>
+
+            <section class="categories-section">
+
+                <h2>Categories</h2>
+
+                <div id="categories" class="categories"></div>
+
+            </section>
+
+            <section id="catalog" class="catalog-section">
+
+                <h2>Explore Movies & Anime</h2>
+
+                <p id="loading" hidden>Memuat koleksi media...</p>
+
+                <p id="fetch-error" role="alert"></p>
+
+                <div id="media-grid" class="media-grid"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/home.js"></script>
+
+</body>
+</html>

@@ -1,59 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# FlipPlay — Media Catalog & Creator Studio
 
-## About Laravel
+FlipPlay merupakan aplikasi katalog film, anime, dan series berbasis web yang mengintegrasikan frontend Vanilla JavaScript dengan REST API Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Project ini dikembangkan untuk memenuhi Demo Modul 4, 5, dan 6 Praktikum Pemrograman Web.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### User
+- Register dan login
+- Melihat katalog media
+- Pencarian berdasarkan judul
+- Filter berdasarkan genre
+- Logout
 
-## Learning Laravel
+### Creator
+- Mengakses Creator Studio
+- Menambahkan media
+- Mengubah data media
+- Menghapus media
+- Upload dan preview thumbnail
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### System
+- JWT Authentication
+- Role-Based Access Control
+- Route Guard
+- REST API Integration
+- Centralized API Fetch
+- Loading State
+- Error Handling
+- Field Validation
+- Responsive Design
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech Stack
 
-## Laravel Sponsors
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- PHP
+- Laravel
+- MySQL
+- JWT Authentication
+- Postman
+- Laragon
+- Five Server
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installation
 
-### Premium Partners
+### Backend
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. Clone repository.
+2. Jalankan composer install.
+3. Salin .env.example menjadi .env.
+4. Sesuaikan konfigurasi database MySQL.
+5. Jalankan php artisan key:generate.
+6. Jalankan php artisan jwt:secret.
+7. Jalankan php artisan migrate.
+8. Jalankan php artisan storage:link.
+9. Jalankan php artisan serve.
 
-## Contributing
+Backend URL: http://127.0.0.1:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Frontend
 
-## Code of Conduct
+1. Buka folder frontend menggunakan VS Code.
+2. Install extension Five Server.
+3. Buka index.html menggunakan Five Server.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Frontend URL: http://localhost:5500
 
-## Security Vulnerabilities
+Pastikan API_BASE_URL pada frontend/js/config.js
+sesuai dengan alamat backend.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Demo Accounts
 
-## License
+| Role | Email | Password |
+|------|-------|----------|
+| User | user.demo@example.com | UserDemo2026! |
+| Creator | creator@example.com | FlipPlayTest2026! |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Akun tersebut diperuntukkan untuk pengujian lokal.
+Akun user demo perlu didaftarkan terlebih dahulu.
+Akun creator perlu disiapkan dengan role creator.
+
+## API Documentation
+
+Base URL: http://127.0.0.1:8000/api
+
+| Method | Endpoint | Auth | Role | Description |
+|--------|----------|------|------|-------------|
+| POST | /auth/register | No | Public | Register user |
+| POST | /auth/login | No | Public | Login user |
+| GET | /auth/me | Yes | User/Creator | Get profile |
+| POST | /auth/logout | Yes | User/Creator | Logout |
+| GET | /media | No | Public | Get media catalog |
+| GET | /media/{id} | No | Public | Get media details |
+| GET | /creator/media | Yes | Creator | Get media list |
+| POST | /creator/media | Yes | Creator | Create media |
+| GET | /creator/media/{id} | Yes | Creator | Get media details |
+| PATCH | /creator/media/{id} | Yes | Creator | Update media |
+| DELETE | /creator/media/{id} | Yes | Creator | Delete media |
+
+Protected routes require the following header:
+
+Authorization: Bearer <token>
+
+For updating media with a file upload, use POST with
+FormData and _method=PATCH.
+
+## HTTP Status Codes
+
+| Code | Description |
+|------|-------------|
+| 200 | OK |
+| 201 | Created |
+| 401 | Unauthenticated / Invalid credentials |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 422 | Validation Error |
+| 500 | Internal Server Error |
+
+## Project Structure
+
+flipplay-modul4/
+├── app/
+├── config/
+├── database/
+├── frontend/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   ├── config.js
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   ├── home.js
+│   │   └── creator.js
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   └── creator.html
+├── routes/
+├── .env.example
+└── README.md
+
+## Author
+
+Nur Aini
+202410370110381
+
+Informatics Engineering
+Universitas Muhammadiyah Malang

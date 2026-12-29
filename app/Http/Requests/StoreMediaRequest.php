@@ -53,6 +53,13 @@ class StoreMediaRequest extends FormRequest
                 'string',
                 'max:255',
             ],
+
+            'thumbnail_path' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:10240',
+            ],
         ];
     }
 
@@ -67,6 +74,10 @@ class StoreMediaRequest extends FormRequest
             'year.min' => 'Tahun rilis tidak valid',
             'year.max' => 'Tahun rilis tidak boleh melebihi tahun sekarang',
             'type.required' => 'Jenis media wajib diisi',
+
+            'thumbnail_path.image' => 'Thumbnail harus berupa gambar',
+            'thumbnail_path.mimes' => 'Format thumbnail harus JPG, JPEG, PNG, atau WEBP',
+            'thumbnail_path.max' => 'Ukuran thumbnail maksimal 10 MB',
         ];
     }
 }

@@ -16,6 +16,11 @@ class MediaResource extends JsonResource
             'year' => $this->year,
             'type' => $this->type,
 
+            'thumbnail_path' => $this->thumbnail_path,
+            'thumbnail_url' => $this->thumbnail_path
+                ? asset('storage/' . $this->thumbnail_path)
+                : null,
+
             'users' => UserResource::collection(
                 $this->whenLoaded('users')
             ),

@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Creator Studio | FlipPlay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-layout" id="creator-app" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="logo">
+                Flip<span>Play</span>
+            </a>
+
+            <nav class="navigation">
+
+                <a href="index.html" class="nav-item">
+                    ⌂ Home
+                </a>
+
+                <a href="index.html#catalog" class="nav-item">
+                    ✦ Explore
+                </a>
+
+                <a href="creator.html" class="nav-item active">
+                    ▣ Creator Studio
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content studio-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <h1>Creator Studio</h1>
+
+                <div class="profile-section">
+
+                    <span id="creator-name"></span>
+
+                    <button id="logout-btn">
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- BANNER -->
+            <section class="studio-banner">
+
+                <h1>Manage Your Content</h1>
+
+                <p>Tambahkan, ubah, dan kelola koleksi media FlipPlay.</p>
+
+            </section>
+
+            <!-- FORM ADD DAN EDIT MEDIA -->
+            <section class="studio-panel"
+                id="creator-form-panel" hidden>
+
+                <h2 id="form-title">Add New Media</h2>
+
+                <form id="media-form" novalidate>
+
+                    <div class="form-grid">
+
+                        <!-- TITLE -->
+                        <div class="form-group">
+
+                            <label for="title">Title</label>
+
+                            <input type="text"
+                                id="title"
+                                name="title"
+                                placeholder="Masukkan judul media">
+
+                            <small class="field-error"
+                                id="title-error"></small>
+
+                        </div>
+
+                        <!-- GENRE -->
+                        <div class="form-group">
+
+                            <label for="genre">Genre</label>
+
+                            <input type="text"
+                                id="genre"
+                                name="genre"
+                                placeholder="Action, Romance, Fantasy...">
+
+                            <small class="field-error"
+                                id="genre-error"></small>
+
+                        </div>
+
+                        <!-- YEAR -->
+                        <div class="form-group">
+
+                            <label for="year">Release Year</label>
+
+                            <input type="number"
+                                id="year"
+                                name="year"
+                                placeholder="2026">
+
+                            <small class="field-error"
+                                id="year-error"></small>
+
+                        </div>
+
+                        <!-- TYPE -->
+                        <div class="form-group">
+
+                            <label for="type">Media Type</label>
+
+                            <select id="type" name="type">
+
+                                <option value="">
+                                    Pilih tipe media
+                                </option>
+
+                                <option value="Movie">Movie</option>
+                                <option value="Anime">Anime</option>
+                                <option value="Series">Series</option>
+                                <option value="Animation">Animation</option>
+                                <option value="Documentary">Documentary</option>
+
+                            </select>
+
+                            <small class="field-error"
+                                id="type-error"></small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- THUMBNAIL -->
+                    <label for="thumbnail_path">
+                        Thumbnail
+                    </label>
+
+                    <input type="file"
+                        id="thumbnail_path"
+                        name="thumbnail_path"
+                        accept=".jpg,.jpeg,.png,.webp">
+
+                    <small class="upload-hint">
+                        JPG, JPEG, PNG, WEBP — Maksimal 10 MB.
+                    </small>
+
+                    <small class="field-error"
+                        id="thumbnail_path-error"></small>
+
+                    <!-- PREVIEW -->
+                    <img id="thumbnail-preview"
+                        class="thumbnail-preview"
+                        alt="Preview thumbnail"
+                        hidden>
+
+                    <!-- MESSAGE -->
+                    <p id="form-message" role="status"></p>
+
+                    <!-- FORM ACTIONS -->
+                    <div class="form-actions">
+
+                        <button type="submit" id="submit-btn">
+                            + Add Media
+                        </button>
+
+                        <button type="button"
+                            id="cancel-edit-btn"
+                            class="cancel-btn"
+                            hidden>
+
+                            Cancel Edit
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- MANAGE MEDIA -->
+            <section class="studio-panel">
+
+                <h2>Manage Media</h2>
+
+                <p id="studio-message" role="status"></p>
+
+                <p id="loading" hidden>
+                    Memuat data media...
+                </p>
+
+                <p id="fetch-error" role="alert"></p>
+
+                <div id="media-grid" class="media-grid"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/creator.js"></script>
+
+</body>
+
+</html>

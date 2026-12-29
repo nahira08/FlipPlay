@@ -13,6 +13,7 @@ class Media extends Model
         'genre',
         'year',
         'type',
+        'thumbnail_path',
     ];
 
     public function users()

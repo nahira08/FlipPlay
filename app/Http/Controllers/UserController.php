@@ -20,6 +20,12 @@ class UserController extends Controller
     // Menampilkan koleksi pengguna
     public function collection(User $user)
     {
+        if (auth('api')->id() != $user->id) {
+            return response()->json([
+                'message' => 'Forbidden.',
+            ], 403);
+        }
+
         return new UserResource(
             $user->load('media')
         );
@@ -30,6 +36,12 @@ class UserController extends Controller
         AddCollectionRequest $request,
         User $user
     ) {
+        if (auth('api')->id() != $user->id) {
+            return response()->json([
+                'message' => 'Forbidden.',
+            ], 403);
+        }
+
         $mediaId = $request->validated()['media_id'];
 
         $result = $user->media()
@@ -51,6 +63,12 @@ class UserController extends Controller
         User $user,
         Media $media
     ) {
+        if (auth('api')->id() != $user->id) {
+            return response()->json([
+                'message' => 'Forbidden.',
+            ], 403);
+        }
+
         $deleted = $user->media()
             ->detach($media->id);
 
